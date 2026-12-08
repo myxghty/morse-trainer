@@ -30,8 +30,8 @@ Learn Morse code with ease. Tap it to type, learn new letters step by step, and 
 Download the files and open `index.html` in a browser.
 
 ```bash
-git clone https://github.com/myxghty/one-button-morse.git
-cd one-button-morse
+git clone https://github.com/myxghty/morse-trainer.git
+cd morse-trainer
 ```
 
 ## What I learned
