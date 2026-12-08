@@ -2,7 +2,7 @@
 
 Learn Morse code with ease. Tap it to type, learn new letters step by step, and train your ears by listening.
 
-**Try it live:** [Morse.learn]()
+**Try it live:** [Morse.learn](https://myxghty.github.io/morse-trainer/)
 
 ## How to play
 
