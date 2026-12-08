@@ -1,0 +1,284 @@
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #14161c;
+  --panel: #1e2129;
+  --text: #e8e6e1;
+  --muted: #8b8f9a;
+  --accent: #f2b544;
+  --good: #6fcf97;
+  --bad: #eb5757;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", ui-monospace, monospace;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Mode switch ---------- */
+#modes {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--panel);
+  border-radius: 999px;
+}
+
+.mode {
+  padding: 8px 22px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mode:hover {
+  color: var(--text);
+}
+
+.mode.active {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: bold;
+}
+
+/* ---------- Main layout ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+#freeBox,
+#learnBox,
+#listenBox {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Free mode ---------- */
+.output {
+  width: 100%;
+  min-height: 120px;
+  padding: 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: 3px;
+  word-break: break-word;
+  text-align: left;
+}
+
+.output:empty::before {
+  content: "Start tapping...";
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.small {
+  padding: 6px 16px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.small:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* ---------- Learn mode ---------- */
+.target {
+  font-size: clamp(5rem, 18vw, 8rem);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.hint {
+  font-size: 1.8rem;
+  color: var(--muted);
+  letter-spacing: 4px;
+}
+
+.feedback {
+  min-height: 1.6em;
+  font-size: 1.1rem;
+}
+
+.feedback.good {
+  color: var(--good);
+  animation: pop 0.3s ease;
+}
+
+.feedback.bad {
+  color: var(--bad);
+  animation: shake 0.3s ease;
+}
+
+.progress {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Listen mode ---------- */
+.play {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.choice {
+  width: 64px;
+  aspect-ratio: 1;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.choice:hover {
+  border-color: var(--accent);
+}
+
+.choice:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Pattern display and key ---------- */
+.code {
+  min-height: 2.4rem;
+  font-size: 2rem;
+  letter-spacing: 6px;
+  color: var(--accent);
+}
+
+.key {
+  width: clamp(160px, 40vw, 220px);
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 0 10px 0 #8a6220;
+  transition: transform 0.06s, box-shadow 0.06s;
+  touch-action: none;
+}
+
+.key.down {
+  transform: translateY(8px);
+  box-shadow: 0 2px 0 #8a6220;
+}
+
+.key:focus {
+  outline: none;
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 6px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Animations ---------- */
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback.good,
+  .feedback.bad {
+    animation: none;
+  }
+  .key,
+  .key.down {
+    transition: none;
+  }
+}

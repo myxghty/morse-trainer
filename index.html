@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morse.learn</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1 class="title">Morese.learn</h1>
+  </header>
+
+  <!-- Mode switch -->
+  <nav id="modes">
+    <button id="freeBtn" class="mode active">Free</button>
+    <button id="learnBtn" class="mode">Learn</button>
+    <button id="listenBtn" class="mode">Listen</button>
+  </nav>
+
+  <main>
+    <!-- Free mode -->
+    <section id="freeBox">
+      <p id="text" class="output"></p>
+      <button id="clearBtn" class="small">Clear</button>
+    </section>
+
+    <!-- Learn mode -->
+    <section id="learnBox" hidden>
+      <h2 id="target" class="target">E</h2>
+      <p id="hint" class="hint">·</p>
+      <p id="feedback" class="feedback"></p>
+      <p id="progress" class="progress">Letters learned: 2 / 26</p>
+    </section>
+
+    <!-- Listen mode -->
+    <section id="listenBox" hidden>
+      <button id="playBtn" class="play">Play again</button>
+      <div id="choices" class="choices"></div>
+      <p id="listenFeedback" class="feedback"></p>
+      <p id="listenScore" class="progress">Score: 0 / 0</p>
+    </section>
+
+    <!-- Current pattern and the key -->
+    <p id="code" class="code"></p>
+    <button id="key" class="key">Tap
+    </button>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Pause briefly to finish a letter, longer to add a space.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
